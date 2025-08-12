@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Corretor de Telefones - Simples e Eficaz</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.2em;
+        }
+
+        .section {
+            margin-bottom: 30px;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+        }
+
+        .section h2 {
+            color: #495057;
+            margin-bottom: 20px;
+            font-size: 1.3em;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .input-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            align-items: end;
+        }
+
+        .input-group {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #495057;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #dee2e6;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: all 0.3s;
+            font-family: 'Courier New', monospace;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+            font-family: 'Courier New', monospace;
+        }
+
+        .btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #5a67d8;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+        }
+
+        .result-box {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+            font-family: 'Courier New', monospace;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .result-box.success {
+            border-color: #28a745;
+            background: #f8fff9;
+        }
+
+        .result-box.error {
+            border-color: #dc3545;
+            background: #fff8f8;
+            color: #dc3545;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+
+        .corrections-list {
+            background: #fff3cd;
+            border: 2px solid #ffeaa7;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .correction-item {
+            display: grid;
+            grid-template-columns: 1fr auto 1fr;
+            gap: 15px;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f8f9fa;
+        }
+
+        .correction-item:last-child {
+            border-bottom: none;
+        }
+
+        .original {
+            color: #dc3545;
+            text-decoration: line-through;
+            font-weight: bold;
+        }
+
+        .arrow {
+            color: #28a745;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+
+        .corrected {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .quick-ddd {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .ddd-btn {
+            padding: 8px 12px;
+            background: #e9ecef;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .ddd-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        .example-box {
+            background: #e3f2fd;
+            border: 2px solid #90caf9;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .example-box h3 {
+            color: #1565c0;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .input-row {
+                flex-direction: column;
+            }
+            
+            .stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .correction-item {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 Corretor de Telefones Brasil</h1>
+
+        <!-- NÚMERO ÚNICO -->
+        <div class="section">
+            <h2>🎯 Corrigir Número Único</h2>
+            
+            <div class="input-row">
+                <div class="input-group" style="flex: 0 0 200px;">
+                    <label>DDD:</label>
+                    <select id="ddd-single">
+                        <option value="">Escolha o DDD</option>
+                        <option value="11">11 - São Paulo (SP)</option>
+                        <option value="12">12 - Vale do Paraíba (SP)</option>
+                        <option value="13">13 - Santos/Baixada Santista (SP)</option>
+                        <option value="14">14 - Bauru/Marília (SP)</option>
+                        <option value="15">15 - Sorocaba/Itapetininga (SP)</option>
+                        <option value="16">16 - Ribeirão Preto/Araraquara (SP)</option>
+                        <option value="17">17 - São José do Rio Preto (SP)</option>
+                        <option value="18">18 - Presidente Prudente (SP)</option>
+                        <option value="19">19 - Campinas/Piracicaba (SP)</option>
+                        <option value="21">21 - Rio de Janeiro (RJ)</option>
+                        <option value="22">22 - Campos dos Goytacazes (RJ)</option>
+                        <option value="24">24 - Petrópolis/Volta Redonda (RJ)</option>
+                        <option value="27">27 - Vitória (ES)</option>
+                        <option value="28">28 - Cachoeiro de Itapemirim (ES)</option>
+                        <option value="31">31 - Belo Horizonte (MG)</option>
+                        <option value="32">32 - Juiz de Fora (MG)</option>
+                        <option value="33">33 - Governador Valadares (MG)</option>
+                        <option value="34">34 - Uberlândia (MG)</option>
+                        <option value="35">35 - Poços de Caldas/Varginha (MG)</option>
+                        <option value="37">37 - Divinópolis (MG)</option>
+                        <option value="38">38 - Montes Claros (MG)</option>
+                        <option value="41">41 - Curitiba (PR)</option>
+                        <option value="42">42 - Ponta Grossa (PR)</option>
+                        <option value="43">43 - Londrina (PR)</option>
+                        <option value="44">44 - Maringá (PR)</option>
+                        <option value="45">45 - Foz do Iguaçu (PR)</option>
+                        <option value="46">46 - Francisco Beltrão/Pato Branco (PR)</option>
+                        <option value="47">47 - Joinville/Blumenau (SC)</option>
+                        <option value="48">48 - Florianópolis (SC)</option>
+                        <option value="49">49 - Chapecó/Lages (SC)</option>
+                        <option value="51">51 - Porto Alegre (RS)</option>
+                        <option value="53">53 - Pelotas/Rio Grande (RS)</option>
+                        <option value="54">54 - Caxias do Sul/Passo Fundo (RS)</option>
+                        <option value="55">55 - Santa Maria/Uruguaiana (RS)</option>
+                        <option value="61">61 - Brasília (DF)</option>
+                        <option value="62">62 - Goiânia (GO)</option>
+                        <option value="64">64 - Rio Verde/Catalão (GO)</option>
+                        <option value="65">65 - Cuiabá (MT)</option>
+                        <option value="66">66 - Rondonópolis/Sinop (MT)</option>
+                        <option value="67">67 - Campo Grande (MS)</option>
+                        <option value="68">68 - Rio Branco (AC)</option>
+                        <option value="69">69 - Porto Velho/Ji-Paraná (RO)</option>
+                        <option value="71">71 - Salvador (BA)</option>
+                        <option value="73">73 - Ilhéus/Itabuna (BA)</option>
+                        <option value="74">74 - Juazeiro (BA)</option>
+                        <option value="75">75 - Feira de Santana (BA)</option>
+                        <option value="77">77 - Vitória da Conquista/Barreiras (BA)</option>
+                        <option value="79">79 - Aracaju (SE)</option>
+                        <option value="81">81 - Recife (PE)</option>
+                        <option value="87">87 - Petrolina/Garanhuns (PE)</option>
+                        <option value="82">82 - Maceió (AL)</option>
+                        <option value="83">83 - João Pessoa (PB)</option>
+                        <option value="84">84 - Natal (RN)</option>
+                        <option value="85">85 - Fortaleza (CE)</option>
+                        <option value="88">88 - Juazeiro do Norte/Sobral (CE)</option>
+                        <option value="86">86 - Teresina (PI)</option>
+                        <option value="89">89 - Picos/Floriano (PI)</option>
+                        <option value="98">98 - São Luís (MA)</option>
+                        <option value="99">99 - Imperatriz/Caxias (MA)</option>
+                        <option value="91">91 - Belém (PA)</option>
+                        <option value="93">93 - Santarém (PA)</option>
+                        <option value="94">94 - Marabá (PA)</option>
+                        <option value="95">95 - Boa Vista (RR)</option>
+                        <option value="96">96 - Macapá (AP)</option>
+                        <option value="97">97 - Manaus (AM)</option>
+                        <option value="92">92 - Manaus (AM)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label>Número:</label>
+                    <input type="text" id="numero-single" placeholder="Ex: 987654321, 9876-5432, (11)98765-4321">
+                </div>
+            </div>
+
+            <div class="quick-ddd">
+                <strong>DDDs populares:</strong>
+                <button class="ddd-btn" onclick="setDDD('single', '11')">11-SP</button>
+                <button class="ddd-btn" onclick="setDDD('single', '21')">21-RJ</button>
+                <button class="ddd-btn" onclick="setDDD('single', '31')">31-MG</button>
+                <button class="ddd-btn" onclick="setDDD('single', '41')">41-PR</button>
+                <button class="ddd-btn" onclick="setDDD('single', '47')">47-SC</button>
+                <button class="ddd-btn" onclick="setDDD('single', '48')">48-SC</button>
+                <button class="ddd-btn" onclick="setDDD('single', '51')">51-RS</button>
+                <button class="ddd-btn" onclick="setDDD('single', '61')">61-DF</button>
+                <button class="ddd-btn" onclick="setDDD('single', '71')">71-BA</button>
+                <button class="ddd-btn" onclick="setDDD('single', '81')">81-PE</button>
+                <button class="ddd-btn" onclick="setDDD('single', '85')">85-CE</button>
+                <button class="ddd-btn" onclick="setDDD('single', '92')">92-AM</button>
+            </div>
+
+            <div class="result-box" id="result-single">
+                Digite o DDD e número para ver a correção...
+            </div>
+
+            <button class="btn btn-success" onclick="copyToClipboard('result-single')" style="margin-top: 15px;">
+                📋 Copiar Resultado
+            </button>
+        </div>
+
+        <!-- LISTA DE NÚMEROS -->
+        <div class="section">
+            <h2>📋 Corrigir Lista de Números</h2>
+            
+            <div class="input-row">
+                <div class="input-group" style="flex: 0 0 200px;">
+                    <label>DDD para todos:</label>
+                    <select id="ddd-lista">
+                        <option value="">Escolha o DDD</option>
+                        <option value="11">11 - São Paulo (SP)</option>
+                        <option value="12">12 - Vale do Paraíba (SP)</option>
+                        <option value="13">13 - Santos/Baixada Santista (SP)</option>
+                        <option value="14">14 - Bauru/Marília (SP)</option>
+                        <option value="15">15 - Sorocaba/Itapetininga (SP)</option>
+                        <option value="16">16 - Ribeirão Preto/Araraquara (SP)</option>
+                        <option value="17">17 - São José do Rio Preto (SP)</option>
+                        <option value="18">18 - Presidente Prudente (SP)</option>
+                        <option value="19">19 - Campinas/Piracicaba (SP)</option>
+                        <option value="21">21 - Rio de Janeiro (RJ)</option>
+                        <option value="22">22 - Campos dos Goytacazes (RJ)</option>
+                        <option value="24">24 - Petrópolis/Volta Redonda (RJ)</option>
+                        <option value="27">27 - Vitória (ES)</option>
+                        <option value="28">28 - Cachoeiro de Itapemirim (ES)</option>
+                        <option value="31">31 - Belo Horizonte (MG)</option>
+                        <option value="32">32 - Juiz de Fora (MG)</option>
+                        <option value="33">33 - Governador Valadares (MG)</option>
+                        <option value="34">34 - Uberlândia (MG)</option>
+                        <option value="35">35 - Poços de Caldas/Varginha (MG)</option>
+                        <option value="37">37 - Divinópolis (MG)</option>
+                        <option value="38">38 - Montes Claros (MG)</option>
+                        <option value="41">41 - Curitiba (PR)</option>
+                        <option value="42">42 - Ponta Grossa (PR)</option>
+                        <option value="43">43 - Londrina (PR)</option>
+                        <option value="44">44 - Maringá (PR)</option>
+                        <option value="45">45 - Foz do Iguaçu (PR)</option>
+                        <option value="46">46 - Francisco Beltrão/Pato Branco (PR)</option>
+                        <option value="47">47 - Joinville/Blumenau (SC)</option>
+                        <option value="48">48 - Florianópolis (SC)</option>
+                        <option value="49">49 - Chapecó/Lages (SC)</option>
+                        <option value="51">51 - Porto Alegre (RS)</option>
+                        <option value="53">53 - Pelotas/Rio Grande (RS)</option>
+                        <option value="54">54 - Caxias do Sul/Passo Fundo (RS)</option>
+                        <option value="55">55 - Santa Maria/Uruguaiana (RS)</option>
+                        <option value="61">61 - Brasília (DF)</option>
+                        <option value="62">62 - Goiânia (GO)</option>
+                        <option value="64">64 - Rio Verde/Catalão (GO)</option>
+                        <option value="65">65 - Cuiabá (MT)</option>
+                        <option value="66">66 - Rondonópolis/Sinop (MT)</option>
+                        <option value="67">67 - Campo Grande (MS)</option>
+                        <option value="68">68 - Rio Branco (AC)</option>
+                        <option value="69">69 - Porto Velho/Ji-Paraná (RO)</option>
+                        <option value="71">71 - Salvador (BA)</option>
+                        <option value="73">73 - Ilhéus/Itabuna (BA)</option>
+                        <option value="74">74 - Juazeiro (BA)</option>
+                        <option value="75">75 - Feira de Santana (BA)</option>
+                        <option value="77">77 - Vitória da Conquista/Barreiras (BA)</option>
+                        <option value="79">79 - Aracaju (SE)</option>
+                        <option value="81">81 - Recife (PE)</option>
+                        <option value="87">87 - Petrolina/Garanhuns (PE)</option>
+                        <option value="82">82 - Maceió (AL)</option>
+                        <option value="83">83 - João Pessoa (PB)</option>
+                        <option value="84">84 - Natal (RN)</option>
+                        <option value="85">85 - Fortaleza (CE)</option>
+                        <option value="88">88 - Juazeiro do Norte/Sobral (CE)</option>
+                        <option value="86">86 - Teresina (PI)</option>
+                        <option value="89">89 - Picos/Floriano (PI)</option>
+                        <option value="98">98 - São Luís (MA)</option>
+                        <option value="99">99 - Imperatriz/Caxias (MA)</option>
+                        <option value="91">91 - Belém (PA)</option>
+                        <option value="93">93 - Santarém (PA)</option>
+                        <option value="94">94 - Marabá (PA)</option>
+                        <option value="95">95 - Boa Vista (RR)</option>
+                        <option value="96">96 - Macapá (AP)</option>
+                        <option value="97">97 - Manaus (AM)</option>
+                        <option value="92">92 - Manaus (AM)</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <button class="btn btn-primary" onclick="processarLista()" style="height: 54px;">
+                        🔧 Processar Lista
+                    </button>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Cole sua lista aqui (um número por linha):</label>
+                <textarea id="numeros-lista" placeholder="Exemplo:
+987654321
+12345-6789
+(11) 98765-4321
+11987654321
+34567890"></textarea>
+            </div>
+
+            <div class="stats" id="stats-lista" style="display:none;"></div>
+            
+            <div id="corrections-preview" style="display:none;"></div>
+
+            <div class="result-box" id="result-lista">
+                Cole os números acima e clique em "Processar Lista"
+            </div>
+
+            <div style="margin-top: 15px; display: flex; gap: 10px; flex-wrap: wrap;">
+                <button class="btn btn-success" onclick="copyToClipboard('result-lista')">
+                    📋 Copiar Todos
+                </button>
+                <button class="btn btn-success" onclick="copyOneLine()">
+                    📄 Copiar em Uma Linha
+                </button>
+            </div>
+
+            <div id="problemas-lista"></div>
+        </div>
+
+        <!-- EXEMPLOS -->
+        <div class="example-box">
+            <h3>💡 Exemplos de Correções Automáticas:</h3>
+            <div class="correction-item">
+                <div class="original">987654321</div>
+                <div class="arrow">→</div>
+                <div class="corrected">11987654321,</div>
+            </div>
+            <div class="correction-item">
+                <div class="original">(47) 9876-5432</div>
+                <div class="arrow">→</div>
+                <div class="corrected">47987654321,</div>
+            </div>
+            <div class="correction-item">
+                <div class="original">1187654321</div>
+                <div class="arrow">→</div>
+                <div class="corrected">11987654321,</div>
+            </div>
+            <div class="correction-item">
+                <div class="original">87654321</div>
+                <div class="arrow">→</div>
+                <div class="corrected">11987654321,</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function setDDD(tipo, ddd) {
+            document.getElementById(`ddd-${tipo}`).value = ddd;
+            if (tipo === 'single') {
+                corrigirNumeroUnico();
+            }
+        }
+
+        function limparNumero(numero) {
+            return numero.replace(/\D/g, '');
+        }
+
+        function corrigirTelefone(ddd, numeroOriginal) {
+            const resultado = {
+                original: numeroOriginal.trim(),
+                corrigido: '',
+                valido: false,
+                problemas: [],
+                mudancas: []
+            };
+
+            if (!numeroOriginal.trim()) return resultado;
+
+            let numero = limparNumero(numeroOriginal);
+            
+            // Se já tem DDD no começo, remover
+            if (numero.startsWith(ddd) && numero.length > 9) {
+                numero = numero.substring(2);
+                resultado.mudancas.push('Removeu DDD duplicado');
+            }
+
+            // Se tem menos de 8 dígitos, é muito curto
+            if (numero.length < 8) {
+                resultado.problemas.push('Número muito curto');
+                return resultado;
+            }
+
+            // Se tem mais de 9 dígitos, é muito longo
+            if (numero.length > 9) {
+                resultado.problemas.push('Número muito longo');
+                return resultado;
+            }
+
+            // Se tem 8 dígitos e parece celular (começa com 6,7,8,9), adicionar 9
+            if (numero.length === 8 && ['6','7','8','9'].includes(numero[0])) {
+                numero = '9' + numero;
+                resultado.mudancas.push('Adicionou 9 no celular');
+            }
+
+            // Validar formato final
+            if (numero.length === 9) {
+                if (numero[0] !== '9') {
+                    resultado.problemas.push('Celular deve começar com 9');
+                    return resultado;
+                }
+                if (!['6','7','8','9'].includes(numero[1])) {
+                    resultado.problemas.push('Segundo dígito inválido');
+                    return resultado;
+                }
+            } else if (numero.length === 8) {
+                if (!['2','3','4','5'].includes(numero[0])) {
+                    resultado.problemas.push('Fixo deve começar com 2,3,4 ou 5');
+                    return resultado;
+                }
+            }
+
+            // Verificar se não são todos os dígitos iguais
+            if (new Set(numero).size === 1) {
+                resultado.problemas.push('Todos os dígitos iguais');
+                return resultado;
+            }
+
+            resultado.corrigido = ddd + numero + ',';
+            resultado.valido = true;
+            return resultado;
+        }
+
+        function corrigirNumeroUnico() {
+            const ddd = document.getElementById('ddd-single').value;
+            const numero = document.getElementById('numero-single').value;
+            const resultDiv = document.getElementById('result-single');
+
+            if (!ddd || !numero.trim()) {
+                resultDiv.textContent = 'Digite o DDD e número para ver a correção...';
+                resultDiv.className = 'result-box';
+                return;
+            }
+
+            const resultado = corrigirTelefone(ddd, numero);
+            
+            if (resultado.valido) {
+                let texto = resultado.corrigido;
+                if (resultado.mudancas.length > 0) {
+                    texto += '\n\n✅ Correções aplicadas: ' + resultado.mudancas.join(', ');
+                }
+                resultDiv.textContent = texto;
+                resultDiv.className = 'result-box success';
+            } else {
+                resultDiv.textContent = '❌ Problemas: ' + resultado.problemas.join(', ');
+                resultDiv.className = 'result-box error';
+            }
+        }
+
+        function processarLista() {
+            const ddd = document.getElementById('ddd-lista').value;
+            const numerosTexto = document.getElementById('numeros-lista').value;
+            const resultDiv = document.getElementById('result-lista');
+            const statsDiv = document.getElementById('stats-lista');
+            const correctionsDiv = document.getElementById('corrections-preview');
+            const problemasDiv = document.getElementById('problemas-lista');
+
+            if (!ddd) {
+                alert('Escolha o DDD primeiro!');
+                return;
+            }
+
+            if (!numerosTexto.trim()) {
+                alert('Cole os números na caixa de texto!');
+                return;
+            }
+
+            const linhas = numerosTexto.split('\n');
+            const numerosValidos = [];
+            const numerosProblemas = [];
+            const correcoesMostradas = [];
+            
+            linhas.forEach((linha, index) => {
+                const resultado = corrigirTelefone(ddd, linha);
+                
+                if (resultado.valido) {
+                    numerosValidos.push(resultado.corrigido);
+                    
+                    if (resultado.mudancas.length > 0 && correcoesMostradas.length < 5) {
+                        correcoesMostradas.push({
+                            original: resultado.original,
+                            corrigido: resultado.corrigido.replace(',', ''),
+                            mudancas: resultado.mudancas.join(', ')
+                        });
+                    }
+                } else if (resultado.original) {
+                    numerosProblemas.push(`Linha ${index + 1}: "${resultado.original}" - ${resultado.problemas.join(', ')}`);
+                }
+            });
+
+            // Mostrar resultados
+            if (numerosValidos.length > 0) {
+                resultDiv.textContent = numerosValidos.join('\n');
+                resultDiv.className = 'result-box success';
+            } else {
+                resultDiv.textContent = 'Nenhum número válido encontrado';
+                resultDiv.className = 'result-box error';
+            }
+
+            // Estatísticas
+            statsDiv.innerHTML = `
+                <div class="stat-card">
+                    <div class="stat-number">${numerosValidos.length}</div>
+                    <div class="stat-label">Válidos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${correcoesMostradas.length}</div>
+                    <div class="stat-label">Corrigidos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">${numerosProblemas.length}</div>
+                    <div class="stat-label">Rejeitados</div>
+                </div>
+            `;
+            statsDiv.style.display = 'grid';
+
+            // Mostrar correções
+            if (correcoesMostradas.length > 0) {
+                let html = '<div class="corrections-list"><h3>🔧 Correções Aplicadas:</h3>';
+                correcoesMostradas.forEach(corr => {
+                    html += `
+                        <div class="correction-item">
+                            <div class="original">${corr.original}</div>
+                            <div class="arrow">→</div>
+                            <div class="corrected">${corr.corrigido}</div>
+                        </div>
+                    `;
+                });
+                html += '</div>';
+                correctionsDiv.innerHTML = html;
+                correctionsDiv.style.display = 'block';
+            } else {
+                correctionsDiv.style.display = 'none';
+            }
+
+            // Mostrar problemas
+            if (numerosProblemas.length > 0) {
+                problemasDiv.innerHTML = `
+                    <div class="result-box error" style="margin-top: 15px;">
+                        ❌ Números rejeitados:\n${numerosProblemas.join('\n')}
+                    </div>
+                `;
+            } else {
+                problemasDiv.innerHTML = '';
+            }
+        }
+
+        function copyToClipboard(elementId) {
+            const elemento = document.getElementById(elementId);
+            const texto = elemento.textContent;
+            
+            if (texto && !texto.includes('Digite') && !texto.includes('Cole')) {
+                navigator.clipboard.writeText(texto.split('\n\n')[0]).then(() => {
+                    const btn = event.target;
+                    const originalText = btn.innerHTML;
+                    btn.innerHTML = '✅ Copiado!';
+                    btn.style.background = '#28a745';
+                    
+                    setTimeout(() => {
+                        btn.innerHTML = originalText;
+                        btn.style.background = '#28a745';
+                    }, 2000);
+                });
+            }
+        }
+
+        function copyOneLine() {
+            const elemento = document.getElementById('result-lista');
+            const texto = elemento.textContent;
+            
+            if (texto && !texto.includes('Cole')) {
+                const umaLinha = texto.replace(/\n/g, ' ');
+                navigator.clipboard.writeText(umaLinha).then(() => {
+                    const btn = event.target;
+                    btn.innerHTML = '✅ Copiado!';
+                    btn.style.background = '#28a745';
+                    
+                    setTimeout(() => {
+                        btn.innerHTML = '📄 Copiar em Uma Linha';
+                        btn.style.background = '#28a745';
+                    }, 2000);
+                });
+            }
+        }
+
+        // Event listeners
+        document.getElementById('ddd-single').addEventListener('change', corrigirNumeroUnico);
+        document.getElementById('numero-single').addEventListener('input', corrigirNumeroUnico);
+    </script>
+</body>
+</html>
